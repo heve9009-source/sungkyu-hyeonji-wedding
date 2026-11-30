@@ -5,6 +5,13 @@ export const MusicPlayer: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+  // Automatically detect any audio files placed in /public/music/
+  const musicGlob = import.meta.glob('/public/music/*.{mp3,m4a,wav,ogg,MP3,M4A,WAV,OGG}', { eager: true });
+  const detectedSongs = Object.keys(musicGlob).map((k) => k.replace('/public', ''));
+  const songSrc = detectedSongs.length > 0
+    ? detectedSongs[0]
+    : 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+
   const togglePlay = () => {
     if (!audioRef.current) return;
     if (isPlaying) {
@@ -27,7 +34,8 @@ export const MusicPlayer: React.FC = () => {
       <audio
         ref={audioRef}
         loop
-        src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        preload="auto"
+        src={songSrc}
       />
       <button
         onClick={togglePlay}
