@@ -11,6 +11,7 @@ interface TimelineProps {
 interface SliderProps {
   photos: string[];
   intervalMs: number;
+  transitionDurationMs?: number;
   alt: string;
   className?: string;
   overlay?: React.ReactNode;
@@ -19,6 +20,7 @@ interface SliderProps {
 const SeamlessPhotoSlider: React.FC<SliderProps> = ({
   photos,
   intervalMs,
+  transitionDurationMs = 450,
   alt,
   className = '',
   overlay,
@@ -111,7 +113,7 @@ const SeamlessPhotoSlider: React.FC<SliderProps> = ({
         style={{
           transform: `translateX(-${currentIndex * 100}%)`,
           transition: isTransitioning
-            ? 'transform 0.85s cubic-bezier(0.25, 1, 0.5, 1)'
+            ? `transform ${transitionDurationMs}ms cubic-bezier(0.22, 1, 0.36, 1)`
             : 'none',
         }}
       >
@@ -226,7 +228,8 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
             >
               <SeamlessPhotoSlider
                 photos={cameraPhotos}
-                intervalMs={3400}
+                intervalMs={2400}
+                transitionDurationMs={420}
                 alt="디지털 카메라 속 사진"
                 overlay={
                   <>
@@ -270,7 +273,8 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
             >
               <SeamlessPhotoSlider
                 photos={film1Photos}
-                intervalMs={4000}
+                intervalMs={2600}
+                transitionDurationMs={420}
                 alt="세로형 필름 사진 1"
                 overlay={
                   <>
@@ -298,7 +302,8 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
             >
               <SeamlessPhotoSlider
                 photos={film2Photos}
-                intervalMs={4600}
+                intervalMs={3000}
+                transitionDurationMs={420}
                 alt="필름 사진 2"
                 overlay={
                   <>
