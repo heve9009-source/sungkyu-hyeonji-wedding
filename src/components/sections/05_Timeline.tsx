@@ -257,21 +257,21 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
             </div>
 
             {/* ============================================================== */}
-            {/* 2. FILM FRAME 1 (MIDDLE RIGHT: x: 256..556, y: 399..613)       */}
+            {/* 2. FILM FRAME 1 (MIDDLE RIGHT: VERTICAL PORTRAIT RATIO)        */}
             {/* ============================================================== */}
             <div
               style={{
-                left: '44.2%',
-                top: '38.8%',
-                width: '52.4%',
-                height: '21.0%',
+                left: '52.8%',
+                top: '35.8%',
+                width: '36.0%',
+                height: '27.6%',
               }}
               className="absolute overflow-hidden bg-stone-900 z-0"
             >
               <SeamlessPhotoSlider
                 photos={film1Photos}
                 intervalMs={4000}
-                alt="필름 사진 1"
+                alt="세로형 필름 사진 1"
                 overlay={
                   <>
                     {/* Vintage Film Overlay: Crosshair & Warm Wash */}
