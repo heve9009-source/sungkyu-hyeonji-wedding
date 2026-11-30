@@ -7,10 +7,12 @@ export const MusicPlayer: React.FC = () => {
 
   // Automatically detect any audio files placed in /public/music/
   const musicGlob = import.meta.glob('/public/music/*.{mp3,m4a,wav,ogg,MP3,M4A,WAV,OGG}', { eager: true });
-  const detectedSongs = Object.keys(musicGlob).map((k) => k.replace('/public', ''));
+  const detectedSongs = Object.entries(musicGlob).map(([key, mod]: [string, any]) => {
+    return mod?.default || key.replace('/public', '');
+  });
   const songSrc = detectedSongs.length > 0
     ? detectedSongs[0]
-    : 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+    : '/music/bgm.mp3';
 
   const togglePlay = () => {
     if (!audioRef.current) return;
@@ -39,8 +41,9 @@ export const MusicPlayer: React.FC = () => {
       />
       <button
         onClick={togglePlay}
+        title={isPlaying ? '음악 일시정지 (잔나비 - 초록을 거머쥔 우리는)' : '배경음악 재생 (잔나비 - 초록을 거머쥔 우리는)'}
         className={`flex items-center gap-1 px-2.5 py-1 text-[9px] tracking-editorial font-serif border border-white/20 bg-black/40 backdrop-blur-sm text-white/90 transition-all duration-300 rounded-none cursor-pointer ${
-          isPlaying ? 'border-white/50 bg-white/20 text-white' : 'hover:border-white/40 hover:bg-black/60'
+          isPlaying ? 'border-white/50 bg-white/20 text-white shadow-[0_0_10px_rgba(255,255,255,0.2)]' : 'hover:border-white/40 hover:bg-black/60'
         }`}
         aria-label="Toggle Background Music"
       >
