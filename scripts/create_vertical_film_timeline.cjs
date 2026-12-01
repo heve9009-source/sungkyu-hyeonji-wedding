@@ -1,4 +1,4 @@
-const sharp = require('sharp');
+﻿const sharp = require('sharp');
 const fs = require('fs');
 
 async function createVerticalFilmTimeline() {
@@ -69,7 +69,7 @@ async function createVerticalFilmTimeline() {
   // top: 355 + 14 = 369px (369 / 1024 = 36.03%)
   // width: 200px (200 / 576 = 34.72%)
   // height: 278px (278 / 1024 = 27.15%)
-  // Aspect ratio: 200 / 278 = 1 : 1.39 ≈ 2:3 vertical portrait!
+  // Aspect ratio: 200 / 278 = 1 : 1.39 ??2:3 vertical portrait!
 
   // 2. Prepare Base Canvas (Camera + Film 2, without original Film 1)
   const tRaw = await sharp(templateImgPath).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -79,9 +79,9 @@ async function createVerticalFilmTimeline() {
   for (let y = 101; y <= 281; y++) {
     for (let x = 74; x <= 315; x++) tData[(y * W + x) * 4 + 3] = 0;
   }
-  // Clear Film 2 inner (x: 139..437, y: 724..936)
-  for (let y = 724; y <= 936; y++) {
-    for (let x = 139; x <= 437; x++) tData[(y * W + x) * 4 + 3] = 0;
+  // Clear old horizontal Film 2 completely (x: 100..475, y: 650..1023)
+  for (let y = 650; y < H; y++) {
+    for (let x = 100; x <= 475; x++) tData[(y * W + x) * 4 + 3] = 0;
   }
   // Clear old horizontal Film 1 completely (x: 235..575, y: 345..665)
   for (let y = 345; y <= 665; y++) {
@@ -189,6 +189,7 @@ async function createVerticalFilmTimeline() {
   const compositeForeground = await sharp(cameraAndFilm2Png)
     .composite([
       { input: verticalFilmPng, left: 268, top: 355 },
+      { input: verticalFilmPng, left: 240, top: 690 },
       { input: flowerResized, left: 20, top: 315 }
     ])
     .png()
@@ -225,20 +226,16 @@ async function createVerticalFilmTimeline() {
   fs.writeFileSync('C:/Users/20182468/.gemini/antigravity/brain/f90c6caf-27d7-42ee-85d1-350172920420/scratch/timeline_retro_template.png', finalMasterOverlay);
 
   // 6. Preview with Photos on Green Canvas
-  // Camera LCD: w=244, h=183 (left: 73, top: 100)
-  const camPhoto = await sharp('public/images/timeline/photo1.jpg')
+  const camPhoto = await sharp('public/images/timeline/camera/IMG_0862.jpeg')
     .resize(244, 183, { fit: 'cover', position: 'center' })
     .toBuffer();
 
-  // Vertical Film 1 (NEW): w=204, h=282 (left: 306, top: 367)
-  // Let's use a vertical wedding photo (photo2 or gallery photo1)
-  const vertFilmPhoto = await sharp('public/images/gallery/photo1.jpg')
+  const vertFilmPhoto = await sharp('public/images/timeline/film1/IMG_2640.jpeg')
     .resize(204, 282, { fit: 'cover', position: 'center' })
     .toBuffer();
 
-  // Film 2: w=302, h=216 (left: 137, top: 722)
-  const film2Photo = await sharp('public/images/timeline/photo3.jpg')
-    .resize(302, 216, { fit: 'cover', position: 'center' })
+  const film2Photo = await sharp('public/images/timeline/film1/IMG_5188.jpeg')
+    .resize(204, 282, { fit: 'cover', position: 'center' })
     .toBuffer();
 
   const greenBase = await sharp(greenCanvasPath)
@@ -249,7 +246,7 @@ async function createVerticalFilmTimeline() {
     .composite([
       { input: camPhoto, left: 73, top: 100 },
       { input: vertFilmPhoto, left: 306, top: 367 },
-      { input: film2Photo, left: 137, top: 722 },
+      { input: film2Photo, left: 278, top: 702 },
       { input: finalMasterOverlay, left: 0, top: 0 }
     ])
     .jpeg({ quality: 94 })

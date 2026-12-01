@@ -118,11 +118,21 @@ const SeamlessPhotoSlider: React.FC<SliderProps> = ({
         }}
       >
         {extendedPhotos.map((src, i) => (
-          <div key={`${src}-${i}`} className="w-full h-full flex-shrink-0 relative">
+          <div key={`${src}-${i}`} className="w-full h-full flex-shrink-0 relative overflow-hidden">
+            {/* 흐린 배경 (비율이 다른 사진의 여백을 자연스럽게 채움) */}
+            <img
+              src={src}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover scale-110 blur-md opacity-70 pointer-events-none select-none"
+              draggable={false}
+              loading="lazy"
+            />
+            {/* 원본 사진: 잘림 없이 프레임에 딱 맞게 */}
             <img
               src={src}
               alt={`${alt} ${i + 1}`}
-              className="w-full h-full object-cover pointer-events-none select-none"
+              className="relative w-full h-full object-contain pointer-events-none select-none"
               draggable={false}
               loading="lazy"
             />
@@ -293,10 +303,10 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
             {/* ============================================================== */}
             <div
               style={{
-                left: '23.8%',
-                top: '70.5%',
-                width: '52.4%',
-                height: '21.0%',
+                left: '48.3%',
+                top: '68.6%',
+                width: '36.0%',
+                height: '27.6%',
               }}
               className="absolute overflow-hidden bg-stone-900 z-0"
             >
