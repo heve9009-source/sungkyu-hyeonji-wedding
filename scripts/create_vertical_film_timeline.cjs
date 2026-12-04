@@ -185,11 +185,27 @@ async function createVerticalFilmTimeline() {
     .resize(215, 500, { fit: 'contain' })
     .toBuffer();
 
-  // 4. Composite: Camera + Film 2 + NEW Vertical Film 1 + Flower Bouquet!
+  // 3-b. Kodak Portra 400 frame for Film 2 (user supplied), 188x316, window punched out
+  const kodakRaw = await sharp('public/images/film2_kodak_frame.jpg')
+    .resize(188, 316, { fit: 'fill' })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const kW = kodakRaw.info.width, kH = kodakRaw.info.height;
+  const kData = Buffer.from(kodakRaw.data);
+  for (let y = 0; y < kH; y++) {
+    for (let x = 0; x < kW; x++) {
+      const i = (y * kW + x) * 4;
+      if (x >= 14 && x <= 177 && y >= 13 && y <= 292) kData[i + 3] = 0;
+    }
+  }
+  const kodakPng = await sharp(kData, { raw: { width: kW, height: kH, channels: 4 } }).png().toBuffer();
+
+  // 4. Composite: Camera + Vertical Film 1 + Kodak Film 2 + Flower Bouquet
   const compositeForeground = await sharp(cameraAndFilm2Png)
     .composite([
       { input: verticalFilmPng, left: 268, top: 355 },
-      { input: verticalFilmPng, left: 240, top: 690 },
+      { input: kodakPng, left: 270, top: 688 },
       { input: flowerResized, left: 20, top: 315 }
     ])
     .png()
@@ -235,7 +251,7 @@ async function createVerticalFilmTimeline() {
     .toBuffer();
 
   const film2Photo = await sharp('public/images/timeline/film1/IMG_5188.jpeg')
-    .resize(204, 282, { fit: 'cover', position: 'center' })
+    .resize(164, 280, { fit: 'cover', position: 'center' })
     .toBuffer();
 
   const greenBase = await sharp(greenCanvasPath)
@@ -246,7 +262,7 @@ async function createVerticalFilmTimeline() {
     .composite([
       { input: camPhoto, left: 73, top: 100 },
       { input: vertFilmPhoto, left: 306, top: 367 },
-      { input: film2Photo, left: 278, top: 702 },
+      { input: film2Photo, left: 284, top: 701 },
       { input: finalMasterOverlay, left: 0, top: 0 }
     ])
     .jpeg({ quality: 94 })

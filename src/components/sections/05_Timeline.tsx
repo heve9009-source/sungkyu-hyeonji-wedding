@@ -12,6 +12,7 @@ interface SliderProps {
   photos: string[];
   intervalMs: number;
   transitionDurationMs?: number;
+  fit?: 'cover' | 'contain';
   alt: string;
   className?: string;
   overlay?: React.ReactNode;
@@ -21,6 +22,7 @@ const SeamlessPhotoSlider: React.FC<SliderProps> = ({
   photos,
   intervalMs,
   transitionDurationMs = 450,
+  fit = 'contain',
   alt,
   className = '',
   overlay,
@@ -132,7 +134,7 @@ const SeamlessPhotoSlider: React.FC<SliderProps> = ({
             <img
               src={src}
               alt={`${alt} ${i + 1}`}
-              className="relative w-full h-full object-contain pointer-events-none select-none"
+              className={`relative w-full h-full ${fit === 'cover' ? 'object-cover' : 'object-contain'} pointer-events-none select-none`}
               draggable={false}
               loading="lazy"
             />
@@ -239,6 +241,7 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
               <SeamlessPhotoSlider
                 photos={cameraPhotos}
                 intervalMs={2400}
+                fit="cover"
                 transitionDurationMs={420}
                 alt="디지털 카메라 속 사진"
                 overlay={
@@ -303,10 +306,10 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
             {/* ============================================================== */}
             <div
               style={{
-                left: '48.3%',
-                top: '68.6%',
-                width: '36.0%',
-                height: '27.6%',
+                left: '49.3%',
+                top: '68.4%',
+                width: '28.4%',
+                height: '27.4%',
               }}
               className="absolute overflow-hidden bg-stone-900 z-0"
             >
