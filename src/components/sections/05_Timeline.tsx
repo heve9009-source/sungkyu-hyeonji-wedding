@@ -224,7 +224,7 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
 
         {/* Retro Collage Container: 576 x 1024 Aspect Ratio */}
         <div className="relative flex flex-col items-center justify-center pt-2">
-          <div className="relative w-full max-w-[350px] sm:max-w-[390px] aspect-[576/1024] select-none filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]">
+          <div className="relative w-full max-w-[350px] sm:max-w-[390px] aspect-[576/1220] select-none filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]">
 
             {/* ============================================================== */}
             {/* 1. DIGITAL CAMERA LCD SCREEN (x: 74..315, y: 101..281)         */}
@@ -232,9 +232,9 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
             <div
               style={{
                 left: '12.6%',
-                top: '9.7%',
+                top: '8.14%',
                 width: '42.3%',
-                height: '17.8%',
+                height: '14.94%',
               }}
               className="absolute overflow-hidden bg-black z-0"
             >
@@ -278,9 +278,9 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
             <div
               style={{
                 left: '52.8%',
-                top: '35.8%',
+                top: '30.05%',
                 width: '36.0%',
-                height: '27.6%',
+                height: '23.16%',
               }}
               className="absolute overflow-hidden bg-stone-900 z-0"
             >
@@ -306,10 +306,10 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
             {/* ============================================================== */}
             <div
               style={{
-                left: '49.3%',
-                top: '68.4%',
-                width: '28.4%',
-                height: '27.4%',
+                left: '49.2%',
+                top: '57.5%',
+                width: '28.6%',
+                height: '39.6%',
               }}
               className="absolute overflow-hidden bg-stone-900 z-0"
             >

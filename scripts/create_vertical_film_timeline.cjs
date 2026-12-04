@@ -1,4 +1,4 @@
-﻿const sharp = require('sharp');
+const sharp = require('sharp');
 const fs = require('fs');
 
 async function createVerticalFilmTimeline() {
@@ -178,34 +178,48 @@ async function createVerticalFilmTimeline() {
     }
   }
 
-  const cameraAndFilm2Png = await sharp(tData, { raw: { width: W, height: H, channels: 4 } }).png().toBuffer();
+  const H2 = 1220; // extended canvas height to fit a tall (≈1:3) Kodak film strip
+  const cameraAndFilm2Png = await sharp(tData, { raw: { width: W, height: H, channels: 4 } })
+    .extend({ bottom: H2 - H, background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png()
+    .toBuffer();
 
   // 3. Flower Bouquet (Smooth)
   const flowerResized = await sharp(smoothedFlowerPath)
     .resize(215, 500, { fit: 'contain' })
     .toBuffer();
 
-  // 3-b. Kodak Portra 400 frame for Film 2 (user supplied), 188x316, window punched out
-  const kodakRaw = await sharp('public/images/film2_kodak_frame.jpg')
+  // 3-b. Kodak Portra 400 frame (user supplied), stretched tall WITHOUT distorting text:
+  // scale to 188x316, then insert a repeated middle band so total height = 517.
+  const kBase = await sharp('public/images/film2_kodak_frame.jpg')
     .resize(188, 316, { fit: 'fill' })
     .ensureAlpha()
+    .png()
+    .toBuffer();
+  const kW = 188, kH = 517;
+  const topPart = await sharp(kBase).extract({ left: 0, top: 0, width: kW, height: 158 }).toBuffer();
+  const midPart = await sharp(kBase).extract({ left: 0, top: 86, width: kW, height: kH - 316 }).toBuffer();
+  const botPart = await sharp(kBase).extract({ left: 0, top: 158, width: kW, height: 158 }).toBuffer();
+  const kTall = await sharp({ create: { width: kW, height: kH, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+    .composite([
+      { input: topPart, left: 0, top: 0 },
+      { input: midPart, left: 0, top: 158 },
+      { input: botPart, left: 0, top: kH - 158 },
+    ])
     .raw()
-    .toBuffer({ resolveWithObject: true });
-  const kW = kodakRaw.info.width, kH = kodakRaw.info.height;
-  const kData = Buffer.from(kodakRaw.data);
-  for (let y = 0; y < kH; y++) {
-    for (let x = 0; x < kW; x++) {
-      const i = (y * kW + x) * 4;
-      if (x >= 14 && x <= 177 && y >= 13 && y <= 292) kData[i + 3] = 0;
-    }
+    .toBuffer();
+  const kData = Buffer.from(kTall);
+  // punch out window: x 14..177, y 13..(kH-25)  => 164 x 480 (≈ 0.34 : 1)
+  for (let y = 13; y <= kH - 25; y++) {
+    for (let x = 14; x <= 177; x++) kData[(y * kW + x) * 4 + 3] = 0;
   }
   const kodakPng = await sharp(kData, { raw: { width: kW, height: kH, channels: 4 } }).png().toBuffer();
 
-  // 4. Composite: Camera + Vertical Film 1 + Kodak Film 2 + Flower Bouquet
+  // 4. Composite: Camera + Vertical Film 1 + Tall Kodak Film 2 + Flower Bouquet
   const compositeForeground = await sharp(cameraAndFilm2Png)
     .composite([
       { input: verticalFilmPng, left: 268, top: 355 },
-      { input: kodakPng, left: 270, top: 688 },
+      { input: kodakPng, left: 270, top: 690 },
       { input: flowerResized, left: 20, top: 315 }
     ])
     .png()
@@ -213,9 +227,9 @@ async function createVerticalFilmTimeline() {
 
   // 5. Generate Ambient Gaussian Drop Shadow
   const { data: fgData } = await sharp(compositeForeground).raw().toBuffer({ resolveWithObject: true });
-  const shadowBuf = Buffer.alloc(W * H * 4);
+  const shadowBuf = Buffer.alloc(W * H2 * 4);
 
-  for (let i = 0; i < W * H; i++) {
+  for (let i = 0; i < W * H2; i++) {
     const a = fgData[i * 4 + 3];
     if (a > 30) {
       shadowBuf[i * 4 + 0] = 6;
@@ -225,12 +239,11 @@ async function createVerticalFilmTimeline() {
     }
   }
 
-  const gaussianShadow = await sharp(shadowBuf, { raw: { width: W, height: H, channels: 4 } })
+  const gaussianShadow = await sharp(shadowBuf, { raw: { width: W, height: H2, channels: 4 } })
     .blur(11)
     .png()
     .toBuffer();
 
-  // Master Overlay: Gaussian Shadow (dy=5) + Composite Foreground
   const finalMasterOverlay = await sharp(gaussianShadow)
     .composite([
       { input: compositeForeground, left: 0, top: 0 }
@@ -250,19 +263,20 @@ async function createVerticalFilmTimeline() {
     .resize(204, 282, { fit: 'cover', position: 'center' })
     .toBuffer();
 
-  const film2Photo = await sharp('public/images/timeline/film1/IMG_5188.jpeg')
-    .resize(164, 280, { fit: 'cover', position: 'center' })
+  const film2Photo = await sharp('public/images/timeline/film2/IMG_7182.jpeg')
+    .rotate()
+    .resize(164, 480, { fit: 'cover', position: 'center' })
     .toBuffer();
 
   const greenBase = await sharp(greenCanvasPath)
-    .resize(W, H, { fit: 'cover' })
+    .resize(W, H2, { fit: 'cover' })
     .toBuffer();
 
   await sharp(greenBase)
     .composite([
       { input: camPhoto, left: 73, top: 100 },
       { input: vertFilmPhoto, left: 306, top: 367 },
-      { input: film2Photo, left: 284, top: 701 },
+      { input: film2Photo, left: 284, top: 703 },
       { input: finalMasterOverlay, left: 0, top: 0 }
     ])
     .jpeg({ quality: 94 })
