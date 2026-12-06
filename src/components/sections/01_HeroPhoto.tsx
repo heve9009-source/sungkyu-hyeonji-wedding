@@ -9,15 +9,15 @@ interface HeroProps {
 
 export const HeroPhotoSection: React.FC<HeroProps> = ({ data }) => {
   return (
-    <section id="hero" className="relative w-full pt-12 pb-16 px-5 bg-transparent text-white overflow-hidden">
+    <section id="hero" className="relative w-full pt-12 pb-16 px-0 bg-transparent text-white overflow-hidden">
       {/* Background Ambience */}
-      <div className="max-w-[390px] mx-auto relative">
+      <div className="w-full relative">
         {/* Subtle decorative sticker top-right */}
         <Sticker
           type="white-waxflower"
           width={58}
           rotate={12}
-          className="absolute -top-7 -right-2 z-20 pointer-events-none drop-shadow-md"
+          className="absolute -top-7 right-2 z-20 pointer-events-none drop-shadow-md"
         />
 
         {/* Small top header */}
@@ -26,7 +26,7 @@ export const HeroPhotoSection: React.FC<HeroProps> = ({ data }) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center space-y-1.5 mb-6"
+          className="text-center space-y-1.5 mb-6 px-5"
         >
           <span className="block font-serif text-[11px] tracking-editorial uppercase text-white/75 font-light">
             WE ARE GETTING MARRIED
@@ -36,13 +36,13 @@ export const HeroPhotoSection: React.FC<HeroProps> = ({ data }) => {
           </p>
         </motion.div>
 
-        {/* Large Vertical Hero Photo Card */}
+        {/* Full-Width Vertical Hero Photo Card (matches 2:3 natural cover aspect ratio) */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
+          initial={{ opacity: 0, scale: 0.99 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1.0, ease: 'easeOut' }}
-          className="relative w-full aspect-[3/4.2] overflow-hidden border border-white/20 shadow-2xl bg-black/20"
+          className="relative w-full aspect-[2/3] overflow-hidden border-y border-white/15 shadow-2xl bg-black/20"
         >
           <img
             src={data.images.cover}
@@ -71,7 +71,7 @@ export const HeroPhotoSection: React.FC<HeroProps> = ({ data }) => {
           type="green-viburnum"
           width={52}
           rotate={-8}
-          className="absolute -bottom-5 -left-3 z-20 pointer-events-none drop-shadow-md"
+          className="absolute -bottom-5 left-2 z-20 pointer-events-none drop-shadow-md"
         />
       </div>
     </section>

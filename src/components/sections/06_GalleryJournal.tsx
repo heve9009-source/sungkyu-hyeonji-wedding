@@ -30,42 +30,50 @@ export const GalleryJournalSection: React.FC<GalleryJournalProps> = ({ data, onS
 
   const renderWideFrame = (
     photo: { id: number; src: string; alt: string },
-    photoIndex: number
-  ) => (
-    <motion.div
-      whileHover={{ scale: 1.015 }}
-      whileTap={{ scale: 0.985 }}
-      onClick={() => onSelectPhoto?.(photoIndex)}
-      className="relative w-full p-2 sm:p-2.5 bg-[#F4F0E8] rounded-[2px] cursor-pointer group shadow-[0_8px_24px_rgba(0,0,0,0.55)] border border-white/30 transition-all duration-300 hover:shadow-[0_12px_30px_rgba(0,0,0,0.7)]"
-    >
-      {/* Natural Aspect Ratio Photo (no cropping / no distortion) */}
-      <div className="relative w-full overflow-hidden rounded-[1px] bg-stone-900 ring-1 ring-black/10">
-        <img
-          src={photo.src}
-          alt={photo.alt}
-          className="w-full h-auto block filter brightness-[0.98] contrast-[1.03] saturate-[0.88] sepia-[0.10] transition-all duration-500 group-hover:scale-[1.02] group-hover:brightness-100 group-hover:sepia-0"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors pointer-events-none" />
-      </div>
+    photoIndex: number,
+    variant: 'top' | 'bottom'
+  ) => {
+    // Photo 0 (3:2): 2/3 height -> 9:4, crop top 1/3 via object-bottom
+    // Photo 17 (4:3): crop 1/5 top & 1/5 bottom (3/5 height) -> 20:9, via object-center
+    const aspectClass = variant === 'top' ? 'aspect-[9/4]' : 'aspect-[20/9]';
+    const positionClass = variant === 'top' ? 'object-bottom' : 'object-center';
 
-      {/* Twin Silver Pushpins at top-left and top-right */}
-      <div className="absolute -top-2 left-4 sm:left-5 w-4 h-4 sm:w-[18px] sm:h-[18px] z-30 pointer-events-none drop-shadow-md">
-        <img
-          src="/images/gallery_pin.png"
-          alt="Pin"
-          className="w-full h-auto object-contain select-none pointer-events-none"
-        />
-      </div>
-      <div className="absolute -top-2 right-4 sm:right-5 w-4 h-4 sm:w-[18px] sm:h-[18px] z-30 pointer-events-none drop-shadow-md">
-        <img
-          src="/images/gallery_pin.png"
-          alt="Pin"
-          className="w-full h-auto object-contain select-none pointer-events-none"
-        />
-      </div>
-    </motion.div>
-  );
+    return (
+      <motion.div
+        whileHover={{ scale: 1.015 }}
+        whileTap={{ scale: 0.985 }}
+        onClick={() => onSelectPhoto?.(photoIndex)}
+        className={`relative w-full ${aspectClass} rounded-[2px] cursor-pointer group shadow-[0_4px_14px_rgba(0,0,0,0.55)] bg-stone-900 border border-white/10 transition-all duration-300 hover:shadow-[0_8px_24px_rgba(0,0,0,0.7)] hover:z-20`}
+      >
+        {/* Full-bleed cropped landscape photo (aspect ratio preserved via object-cover) */}
+        <div className="w-full h-full rounded-[2px] overflow-hidden bg-stone-900">
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            className={`w-full h-full object-cover ${positionClass} filter brightness-[0.98] contrast-[1.03] saturate-[0.88] sepia-[0.10] transition-all duration-500 group-hover:scale-[1.03] group-hover:brightness-100 group-hover:sepia-0`}
+            loading="lazy"
+          />
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors pointer-events-none" />
+        </div>
+
+        {/* Twin Silver Pushpins at top-left and top-right */}
+        <div className="absolute -top-1.5 sm:-top-2 left-4 sm:left-5 w-3.5 h-3.5 sm:w-4 sm:h-4 z-30 pointer-events-none drop-shadow-md">
+          <img
+            src="/images/gallery_pin.png"
+            alt="Pin"
+            className="w-full h-auto object-contain select-none pointer-events-none"
+          />
+        </div>
+        <div className="absolute -top-1.5 sm:-top-2 right-4 sm:right-5 w-3.5 h-3.5 sm:w-4 sm:h-4 z-30 pointer-events-none drop-shadow-md">
+          <img
+            src="/images/gallery_pin.png"
+            alt="Pin"
+            className="w-full h-auto object-contain select-none pointer-events-none"
+          />
+        </div>
+      </motion.div>
+    );
+  };
 
   return (
     <section id="gallery" className="py-24 px-3 sm:px-6 bg-transparent text-white relative overflow-hidden">
@@ -99,7 +107,7 @@ export const GalleryJournalSection: React.FC<GalleryJournalProps> = ({ data, onS
         {/* Pinned Paper Moodboard on Green Canvas (Top Wide + 4x4 Grid + Bottom Wide) */}
         <div className="relative w-full select-none pt-2 space-y-4 sm:space-y-5">
           {/* Top Wide Landscape Frame (Photo 0) */}
-          {topWidePhoto && renderWideFrame(topWidePhoto, 0)}
+          {topWidePhoto && renderWideFrame(topWidePhoto, 0, 'top')}
 
           {/* 4x4 Direct Pinned Paper Moodboard (Photos 1-16) */}
           <div className="grid grid-cols-4 gap-2 sm:gap-2.5 pt-1">
@@ -136,7 +144,7 @@ export const GalleryJournalSection: React.FC<GalleryJournalProps> = ({ data, onS
           </div>
 
           {/* Bottom Wide Landscape Frame (Photo 17) */}
-          {bottomWidePhoto && <div className="pt-1">{renderWideFrame(bottomWidePhoto, 17)}</div>}
+          {bottomWidePhoto && <div className="pt-1">{renderWideFrame(bottomWidePhoto, 17, 'bottom')}</div>}
         </div>
 
         {/* Interactive Tap Hint */}
