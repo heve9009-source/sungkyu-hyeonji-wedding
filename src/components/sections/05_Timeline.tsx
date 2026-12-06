@@ -321,6 +321,7 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
                 photos={film2Photos}
                 intervalMs={3000}
                 transitionDurationMs={420}
+                direction="vertical"
                 alt="필름 사진 2"
                 overlay={
                   <>
