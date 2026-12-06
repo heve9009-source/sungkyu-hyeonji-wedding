@@ -105,29 +105,29 @@ export const weddingData: WeddingData = {
     father: "박노상",
     mother: "김순자",
     phone: "010-1234-5678",
-    accountBank: "신한은행",
-    accountNumber: "110-123-456789",
+    accountBank: "카카오뱅크",
+    accountNumber: "3333-02-0528403",
     accountOwner: "박성규",
     accounts: [
       {
         role: "신랑",
         name: "박성규",
-        bank: "신한은행",
-        accountNumber: "110-123-456789",
+        bank: "카카오뱅크",
+        accountNumber: "3333-02-0528403",
         accountOwner: "박성규"
       },
       {
-        role: "아버지",
+        role: "혼주",
         name: "박노상",
-        bank: "신한은행",
-        accountNumber: "110-987-654321",
+        bank: "우리은행",
+        accountNumber: "025-135501-12-001",
         accountOwner: "박노상"
       },
       {
-        role: "어머니",
+        role: "혼주",
         name: "김순자",
-        bank: "국민은행",
-        accountNumber: "123-456-789012",
+        bank: "농협은행",
+        accountNumber: "45109-95-20947-06",
         accountOwner: "김순자"
       }
     ]
@@ -139,26 +139,26 @@ export const weddingData: WeddingData = {
     father: "김동국",
     mother: "이경숙",
     phone: "010-8765-4321",
-    accountBank: "카카오뱅크",
-    accountNumber: "3333-01-2345678",
+    accountBank: "국민은행",
+    accountNumber: "929601-00-006320",
     accountOwner: "김현지",
     accounts: [
       {
         role: "신부",
         name: "김현지",
-        bank: "카카오뱅크",
-        accountNumber: "3333-01-2345678",
+        bank: "국민은행",
+        accountNumber: "929601-00-006320",
         accountOwner: "김현지"
       },
       {
-        role: "아버지",
+        role: "혼주",
         name: "김동국",
         bank: "국민은행",
         accountNumber: "4321-02-1234567",
         accountOwner: "김동국"
       },
       {
-        role: "어머니",
+        role: "혼주",
         name: "이경숙",
         bank: "농협은행",
         accountNumber: "302-1234-5678-91",
