@@ -278,6 +278,7 @@ export const weddingData: WeddingData = {
     champagneCouple: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80"
   },
   gallery: [
+    { id: 0, src: "/images/gallery/photo0.jpg", alt: "웨딩 사진 0", aspectRatio: "wide" },
     { id: 1, src: "/images/gallery/photo1.jpg", alt: "웨딩 사진 1", aspectRatio: "tall" },
     { id: 2, src: "/images/gallery/photo2.jpg", alt: "웨딩 사진 2", aspectRatio: "tall" },
     { id: 3, src: "/images/gallery/photo3.jpg", alt: "웨딩 사진 3", aspectRatio: "tall" },
@@ -293,7 +294,8 @@ export const weddingData: WeddingData = {
     { id: 13, src: "/images/gallery/photo13.jpg", alt: "웨딩 사진 13", aspectRatio: "tall" },
     { id: 14, src: "/images/gallery/photo14.jpg", alt: "웨딩 사진 14", aspectRatio: "tall" },
     { id: 15, src: "/images/gallery/photo15.jpg", alt: "웨딩 사진 15", aspectRatio: "tall" },
-    { id: 16, src: "/images/gallery/photo16.jpg", alt: "웨딩 사진 16", aspectRatio: "tall" }
+    { id: 16, src: "/images/gallery/photo16.jpg", alt: "웨딩 사진 16", aspectRatio: "tall" },
+    { id: 17, src: "/images/gallery/photo17.jpg", alt: "웨딩 사진 17", aspectRatio: "wide" }
   ],
   weddingSnaps: [
     {
