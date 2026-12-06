@@ -76,7 +76,7 @@ export const GalleryJournalSection: React.FC<GalleryJournalProps> = ({ data, onS
   };
 
   return (
-    <section id="gallery" className="py-24 px-3 sm:px-6 bg-transparent text-white relative overflow-hidden">
+    <section id="gallery" className="py-14 px-3 sm:px-6 bg-transparent text-white relative overflow-hidden">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

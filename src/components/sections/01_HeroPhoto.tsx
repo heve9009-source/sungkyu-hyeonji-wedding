@@ -9,7 +9,7 @@ interface HeroProps {
 
 export const HeroPhotoSection: React.FC<HeroProps> = ({ data }) => {
   return (
-    <section id="hero" className="relative w-full pt-12 pb-16 px-0 bg-transparent text-white overflow-hidden">
+    <section id="hero" className="relative w-full pt-10 pb-10 px-0 bg-transparent text-white overflow-hidden">
       {/* Background Ambience */}
       <div className="w-full relative">
         {/* Subtle decorative sticker top-right */}

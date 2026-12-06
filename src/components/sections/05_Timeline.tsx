@@ -207,7 +207,7 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
       ];
 
   return (
-    <section id="timeline" className="py-24 px-4 sm:px-6 bg-transparent text-white overflow-hidden">
+    <section id="timeline" className="py-14 px-4 sm:px-6 bg-transparent text-white overflow-hidden">
       <div className="max-w-md mx-auto space-y-8">
         {/* Section Header */}
         <div className="text-center space-y-2">

@@ -77,13 +77,13 @@ END:VCALENDAR`;
   const daysHeader = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
   return (
-    <section id="calendar" className="py-24 px-6 bg-transparent text-white text-center">
+    <section id="calendar" className="py-14 px-6 bg-transparent text-white text-center">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
-        className="max-w-sm mx-auto space-y-8"
+        className="max-w-sm mx-auto space-y-5"
       >
         <div className="space-y-2">
           <span className="block font-serif text-[10px] tracking-editorial uppercase text-white/70 font-medium">
@@ -105,9 +105,9 @@ END:VCALENDAR`;
         </div>
 
         {/* Artistic Monthly Calendar Box */}
-        <div className="p-6 border border-white/15 bg-white/[0.04] backdrop-blur-sm relative">
+        <div className="px-5 py-4 border border-white/15 bg-white/[0.04] backdrop-blur-sm relative">
           {/* Days Header */}
-          <div className="grid grid-cols-7 gap-1 text-[10px] font-serif tracking-wider text-white/60 pb-3 border-b border-white/10">
+          <div className="grid grid-cols-7 gap-1 text-[10px] font-serif tracking-wider text-white/60 pb-2 border-b border-white/10">
             {daysHeader.map((d, i) => (
               <div key={d} className={i === 0 ? 'text-[#E8D4C8]' : i === 6 ? 'text-white/80' : ''}>
                 {d}
@@ -116,19 +116,19 @@ END:VCALENDAR`;
           </div>
 
           {/* Dates Grid */}
-          <div className="grid grid-cols-7 gap-y-3 gap-x-1 pt-4 text-xs font-serif font-light">
+          <div className="grid grid-cols-7 gap-y-1.5 gap-x-1 pt-2.5 text-xs font-serif font-light">
             {/* Week 1: 6 empty cells + 1 */}
             <div /><div /><div /><div /><div /><div />
-            <div className="flex items-center justify-center h-7 text-white/80">1</div>
+            <div className="flex items-center justify-center h-6 text-white/80">1</div>
 
             {/* Week 2: 2, 3, 4, 5, 6, 7, 8 (Highlight 8) */}
-            <div className="flex items-center justify-center h-7 text-[#E8D4C8]">2</div>
-            <div className="flex items-center justify-center h-7 text-white/85">3</div>
-            <div className="flex items-center justify-center h-7 text-white/85">4</div>
-            <div className="flex items-center justify-center h-7 text-white/85">5</div>
-            <div className="flex items-center justify-center h-7 text-white/85">6</div>
-            <div className="flex items-center justify-center h-7 text-white/85">7</div>
-            <div className="relative flex items-center justify-center h-7">
+            <div className="flex items-center justify-center h-6 text-[#E8D4C8]">2</div>
+            <div className="flex items-center justify-center h-6 text-white/85">3</div>
+            <div className="flex items-center justify-center h-6 text-white/85">4</div>
+            <div className="flex items-center justify-center h-6 text-white/85">5</div>
+            <div className="flex items-center justify-center h-6 text-white/85">6</div>
+            <div className="flex items-center justify-center h-6 text-white/85">7</div>
+            <div className="relative flex items-center justify-center h-6">
               {/* Highlight Circle & Heart Accent for Wedding Day */}
               <div className="absolute inset-0.5 rounded-full bg-white text-[#465F4C] font-semibold flex items-center justify-center shadow-lg">
                 8
@@ -137,39 +137,39 @@ END:VCALENDAR`;
             </div>
 
             {/* Week 3: 9 to 15 */}
-            <div className="flex items-center justify-center h-7 text-[#E8D4C8]">9</div>
-            <div className="flex items-center justify-center h-7 text-white/85">10</div>
-            <div className="flex items-center justify-center h-7 text-white/85">11</div>
-            <div className="flex items-center justify-center h-7 text-white/85">12</div>
-            <div className="flex items-center justify-center h-7 text-white/85">13</div>
-            <div className="flex items-center justify-center h-7 text-white/85">14</div>
-            <div className="flex items-center justify-center h-7 text-white/80">15</div>
+            <div className="flex items-center justify-center h-6 text-[#E8D4C8]">9</div>
+            <div className="flex items-center justify-center h-6 text-white/85">10</div>
+            <div className="flex items-center justify-center h-6 text-white/85">11</div>
+            <div className="flex items-center justify-center h-6 text-white/85">12</div>
+            <div className="flex items-center justify-center h-6 text-white/85">13</div>
+            <div className="flex items-center justify-center h-6 text-white/85">14</div>
+            <div className="flex items-center justify-center h-6 text-white/80">15</div>
 
             {/* Week 4: 16 to 22 */}
-            <div className="flex items-center justify-center h-7 text-[#E8D4C8]">16</div>
-            <div className="flex items-center justify-center h-7 text-white/85">17</div>
-            <div className="flex items-center justify-center h-7 text-white/85">18</div>
-            <div className="flex items-center justify-center h-7 text-white/85">19</div>
-            <div className="flex items-center justify-center h-7 text-white/85">20</div>
-            <div className="flex items-center justify-center h-7 text-white/85">21</div>
-            <div className="flex items-center justify-center h-7 text-white/80">22</div>
+            <div className="flex items-center justify-center h-6 text-[#E8D4C8]">16</div>
+            <div className="flex items-center justify-center h-6 text-white/85">17</div>
+            <div className="flex items-center justify-center h-6 text-white/85">18</div>
+            <div className="flex items-center justify-center h-6 text-white/85">19</div>
+            <div className="flex items-center justify-center h-6 text-white/85">20</div>
+            <div className="flex items-center justify-center h-6 text-white/85">21</div>
+            <div className="flex items-center justify-center h-6 text-white/80">22</div>
 
             {/* Week 5: 23 to 29 */}
-            <div className="flex items-center justify-center h-7 text-[#E8D4C8]">23</div>
-            <div className="flex items-center justify-center h-7 text-white/85">24</div>
-            <div className="flex items-center justify-center h-7 text-white/85">25</div>
-            <div className="flex items-center justify-center h-7 text-white/85">26</div>
-            <div className="flex items-center justify-center h-7 text-white/85">27</div>
-            <div className="flex items-center justify-center h-7 text-white/85">28</div>
-            <div className="flex items-center justify-center h-7 text-white/80">29</div>
+            <div className="flex items-center justify-center h-6 text-[#E8D4C8]">23</div>
+            <div className="flex items-center justify-center h-6 text-white/85">24</div>
+            <div className="flex items-center justify-center h-6 text-white/85">25</div>
+            <div className="flex items-center justify-center h-6 text-white/85">26</div>
+            <div className="flex items-center justify-center h-6 text-white/85">27</div>
+            <div className="flex items-center justify-center h-6 text-white/85">28</div>
+            <div className="flex items-center justify-center h-6 text-white/80">29</div>
 
             {/* Week 6: 30 to 31 */}
-            <div className="flex items-center justify-center h-7 text-[#E8D4C8]">30</div>
-            <div className="flex items-center justify-center h-7 text-white/85">31</div>
+            <div className="flex items-center justify-center h-6 text-[#E8D4C8]">30</div>
+            <div className="flex items-center justify-center h-6 text-white/85">31</div>
           </div>
 
           {/* D-Day Counter Bar */}
-          <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-center gap-4 text-xs font-serif">
+          <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-center gap-4 text-xs font-serif">
             <span className="text-white/70">성규 ♥ 현지의 예식까지</span>
             <span className="px-2.5 py-1 bg-white/10 border border-white/20 text-white font-medium tracking-wider">
               {timeLeft.days > 0 ? `D-${timeLeft.days}` : 'D-DAY'}
