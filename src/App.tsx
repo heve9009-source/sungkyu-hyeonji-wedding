@@ -31,9 +31,9 @@ const MENU_SECTIONS = [
   { id: 'video', label: '영상', enLabel: 'VIDEO' },
   { id: 'location', label: '오시는 길', enLabel: 'LOCATION' },
   { id: 'access', label: '교통편', enLabel: 'ACCESS' },
+  { id: 'account', label: '마음 전하실 곳', enLabel: 'ACCOUNT' },
   { id: 'information', label: '안내사항', enLabel: 'NOTICE' },
   { id: 'guestbook', label: '손글씨 방명록', enLabel: 'GUESTBOOK' },
-  { id: 'account', label: '마음 전하실 곳', enLabel: 'ACCOUNT' },
   { id: 'thankyou', label: '감사의 글', enLabel: 'THANK YOU' },
 ];
 
@@ -99,14 +99,14 @@ export const App: React.FC = () => {
         {/* 09. (ACCESS) (주차), (자차), (지하철), (버스) 4개 탭 */}
         <AccessTabsSection data={weddingData} />
 
-        {/* 10. (INFORMATION) 안내사항 Photo Booth 8층 로비 설치 안내 */}
+        {/* 10. (마음 전하실 곳) 신랑측/신부측 탭 & 계좌 복사 */}
+        <AccountSection data={weddingData} />
+
+        {/* 11. (INFORMATION) 안내사항 Photo Booth 8층 로비 설치 안내 */}
         <InformationSection data={weddingData} />
 
-        {/* 11. (손글씨 방명록) Handwritten Guest Book 책모양 누르면 */}
+        {/* 12. (손글씨 방명록) Handwritten Guest Book 책모양 누르면 */}
         <HandwrittenGuestbookSection />
-
-        {/* 12. (마음 전하실 곳) 신랑측/신부측 탭 & 계좌 복사 */}
-        <AccountSection data={weddingData} />
 
         {/* 13. (Thank you) 마무리 기능 (공유, 스크롤탑, 감사 인사) */}
         <ThankYouSection data={weddingData} />
