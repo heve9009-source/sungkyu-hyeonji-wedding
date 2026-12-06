@@ -34,13 +34,13 @@ export const AccountSection: React.FC<AccountProps> = ({ data }) => {
           <div key={itemKey} className="p-2.5 sm:p-3 space-y-1.5">
             {/* Name + Copy Button right next to name */}
             <div className="flex items-center justify-between gap-1">
-              <span className="text-[11px] sm:text-xs font-serif tracking-wide text-[#E8D4C8] font-medium whitespace-nowrap">
+              <span className="text-[13px] sm:text-[14px] font-serif tracking-wide text-[#E8D4C8] font-medium whitespace-nowrap">
                 {item.role}({item.name})
               </span>
               <button
                 type="button"
                 onClick={() => copyToClipboard(item.accountNumber, itemKey)}
-                className="px-1.5 py-0.5 text-[9px] sm:text-[10px] tracking-wider font-serif border border-white/20 bg-white/5 text-white/85 hover:bg-white/15 hover:border-white/35 hover:text-white transition-all rounded-none flex items-center gap-0.5 shrink-0 cursor-pointer active:scale-95"
+                className="px-1.5 py-0.5 text-[10px] sm:text-[11px] tracking-wider font-serif border border-white/20 bg-white/5 text-white/85 hover:bg-white/15 hover:border-white/35 hover:text-white transition-all rounded-none flex items-center gap-0.5 shrink-0 cursor-pointer active:scale-95"
                 aria-label={`${item.name} 계좌번호 복사`}
               >
                 {isCopied ? (
@@ -59,10 +59,10 @@ export const AccountSection: React.FC<AccountProps> = ({ data }) => {
 
             {/* Bank & Account Number */}
             <div className="space-y-0.5">
-              <span className="block font-serif text-[10px] sm:text-[11px] text-white/70 font-light">
+              <span className="block font-serif text-[12px] sm:text-[13px] text-white/75 font-light">
                 {item.bank}
               </span>
-              <p className="font-sans text-[11px] sm:text-xs text-white/95 tracking-tight font-light whitespace-nowrap">
+              <p className="font-sans text-[13px] sm:text-[14px] text-white/95 tracking-tight font-light whitespace-nowrap">
                 {item.accountNumber}
               </p>
             </div>
