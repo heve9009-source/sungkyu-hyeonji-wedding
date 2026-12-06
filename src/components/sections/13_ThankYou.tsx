@@ -82,35 +82,46 @@ export const ThankYouSection: React.FC<ThankYouProps> = ({ data }) => {
               className="w-full h-full object-contain drop-shadow-[0_20px_45px_rgba(0,0,0,0.55)] pointer-events-none select-none"
             />
 
-            {/* Typed Letter Text Area on the Paper (position calibrated to blank space) */}
-            <div className="absolute top-[23.5%] left-[17%] right-[17%] bottom-[41%] flex flex-col items-center justify-center text-center px-1 pointer-events-none select-text">
-              <div className="space-y-2.5 sm:space-y-3.5 w-full">
+            {/* Typed Letter Text Area on the Paper (photo above + letter shifted slightly down) */}
+            <div className="absolute top-[17.5%] left-[17%] right-[17%] bottom-[35.5%] flex flex-col items-center justify-center text-center px-1 pointer-events-none select-text">
+              {/* Small Centered B&W Photo before Thank-You Letter */}
+              <div className="w-[70%] max-w-[168px] mx-auto mb-3 sm:mb-3.5 rounded-[1px] overflow-hidden shadow-[0_2px_8px_rgba(0,0,0,0.18)] border border-white/80 bg-white">
+                <img
+                  src="/images/thankyou_photo.jpg"
+                  alt="성규 & 현지 감사 사진"
+                  className="w-full h-auto block select-none"
+                  loading="lazy"
+                  draggable={false}
+                />
+              </div>
+
+              <div className="space-y-2 sm:space-y-2.5 w-full pt-0.5">
                 {/* Paragraph 1 */}
-                <div className="space-y-1">
-                  <p className="font-serif text-[11px] sm:text-[12.5px] leading-relaxed text-[#2C2926] tracking-wide font-normal">
+                <div className="space-y-0.5 sm:space-y-1">
+                  <p className="font-serif text-[10.5px] sm:text-[12px] leading-relaxed text-[#2C2926] tracking-wide font-normal">
                     저희 두 사람의 새로운 시작을
                   </p>
-                  <p className="font-serif text-[11px] sm:text-[12.5px] leading-relaxed text-[#2C2926] tracking-wide font-normal">
+                  <p className="font-serif text-[10.5px] sm:text-[12px] leading-relaxed text-[#2C2926] tracking-wide font-normal">
                     함께 축복해 주셔서 진심으로 감사드립니다.
                   </p>
                 </div>
 
                 {/* Paragraph 2 */}
-                <div className="space-y-0.5 sm:space-y-1">
-                  <p className="font-serif text-[10px] sm:text-[11.5px] leading-relaxed text-[#4A4641] tracking-wide font-light">
+                <div className="space-y-0.5">
+                  <p className="font-serif text-[9.5px] sm:text-[11px] leading-relaxed text-[#4A4641] tracking-wide font-light">
                     보내주신 사랑과 격려 잊지 않고
                   </p>
-                  <p className="font-serif text-[10px] sm:text-[11.5px] leading-relaxed text-[#4A4641] tracking-wide font-light">
+                  <p className="font-serif text-[9.5px] sm:text-[11px] leading-relaxed text-[#4A4641] tracking-wide font-light">
                     서로를 더 많이 아끼고 배려하며
                   </p>
-                  <p className="font-serif text-[10px] sm:text-[11.5px] leading-relaxed text-[#4A4641] tracking-wide font-light">
+                  <p className="font-serif text-[9.5px] sm:text-[11px] leading-relaxed text-[#4A4641] tracking-wide font-light">
                     행복한 가정을 이루어가겠습니다.
                   </p>
                 </div>
 
                 {/* Author Sign-off */}
-                <div className="pt-1 sm:pt-2">
-                  <p className="font-serif text-[11px] sm:text-[12.5px] text-[#1E1D1B] font-medium tracking-widest">
+                <div className="pt-1 sm:pt-1.5">
+                  <p className="font-serif text-[10.5px] sm:text-[12px] text-[#1E1D1B] font-medium tracking-widest">
                     신랑 {data.groom.nameKo} · 신부 {data.bride.nameKo} 올림
                   </p>
                 </div>
