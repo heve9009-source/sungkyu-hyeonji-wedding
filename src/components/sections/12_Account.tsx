@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Copy, Check } from 'lucide-react';
 import { WeddingData, AccountItem } from '../../data/wedding';
 
@@ -8,7 +8,6 @@ interface AccountProps {
 }
 
 export const AccountSection: React.FC<AccountProps> = ({ data }) => {
-  const [activeTab, setActiveTab] = useState<'groom' | 'bride'>('groom');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const copyToClipboard = (accountNumber: string, key: string) => {
@@ -18,20 +17,77 @@ export const AccountSection: React.FC<AccountProps> = ({ data }) => {
     });
   };
 
-  const currentAccounts: AccountItem[] =
-    activeTab === 'groom' ? data.groom.accounts : data.bride.accounts;
+  const renderColumn = (side: 'groom' | 'bride', title: string, accounts: AccountItem[]) => (
+    <div className="space-y-2.5 text-left">
+      {/* Column Header */}
+      <div className="py-2 text-center border border-white/20 bg-white/[0.06]">
+        <span className="text-xs font-serif tracking-widest text-white font-medium">
+          {title}
+        </span>
+      </div>
+
+      {/* Stacked Account Cards: 신랑/신부 -> 혼주 -> 혼주 */}
+      <div className="space-y-2.5">
+        {accounts.map((item, index) => {
+          const itemKey = `${side}-${item.role}-${index}`;
+          const isCopied = copiedKey === itemKey;
+          return (
+            <div
+              key={itemKey}
+              className="p-2.5 sm:p-3 border border-white/15 bg-white/[0.04] backdrop-blur-xs space-y-1.5"
+            >
+              {/* Name + Copy Button right next to name */}
+              <div className="flex items-center justify-between gap-1">
+                <span className="text-[11px] sm:text-xs font-serif tracking-wide text-[#E8D4C8] font-medium whitespace-nowrap">
+                  {item.role}({item.name})
+                </span>
+                <button
+                  type="button"
+                  onClick={() => copyToClipboard(item.accountNumber, itemKey)}
+                  className="px-1.5 py-0.5 text-[9px] sm:text-[10px] tracking-wider font-serif border border-white/20 bg-white/5 text-white/85 hover:bg-white/15 hover:border-white/35 hover:text-white transition-all rounded-none flex items-center gap-0.5 shrink-0 cursor-pointer active:scale-95"
+                  aria-label={`${item.name} 계좌번호 복사`}
+                >
+                  {isCopied ? (
+                    <>
+                      <Check className="w-2.5 h-2.5 text-white" />
+                      <span>완료</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-2.5 h-2.5 text-white/65" />
+                      <span>복사</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {/* Bank & Account Number */}
+              <div className="space-y-0.5">
+                <span className="block font-serif text-[10px] sm:text-[11px] text-white/70 font-light">
+                  {item.bank}
+                </span>
+                <p className="font-sans text-[11px] sm:text-xs text-white/95 tracking-tight font-light whitespace-nowrap">
+                  {item.accountNumber}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
 
   return (
-    <section id="account" className="py-14 px-6 bg-transparent text-white text-center">
+    <section id="account" className="py-14 px-3 sm:px-5 bg-transparent text-white text-center">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
-        className="max-w-sm mx-auto space-y-8"
+        className="max-w-md mx-auto space-y-7"
       >
         {/* Section Header: Pure Korean without English text */}
-        <div className="space-y-2">
+        <div className="space-y-2 px-3">
           <h2 className="font-serif text-2xl sm:text-3xl tracking-widest text-white uppercase font-light">
             마음 전하실 곳
           </h2>
@@ -48,85 +104,10 @@ export const AccountSection: React.FC<AccountProps> = ({ data }) => {
           <span className="w-10 h-[1px] bg-white/25" />
         </div>
 
-        {/* 2 Tabs: 신랑측 계좌번호 vs 신부측 계좌번호 */}
-        <div className="grid grid-cols-2 gap-2 border border-white/20 p-1 bg-white/[0.03]">
-          <button
-            type="button"
-            onClick={() => setActiveTab('groom')}
-            className={`py-2.5 text-xs font-serif tracking-wider transition-all ${
-              activeTab === 'groom'
-                ? 'bg-white/15 text-white font-medium border border-white/30 shadow-sm'
-                : 'text-white/60 hover:text-white/90'
-            }`}
-          >
-            신랑측 계좌번호
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('bride')}
-            className={`py-2.5 text-xs font-serif tracking-wider transition-all ${
-              activeTab === 'bride'
-                ? 'bg-white/15 text-white font-medium border border-white/30 shadow-sm'
-                : 'text-white/60 hover:text-white/90'
-            }`}
-          >
-            신부측 계좌번호
-          </button>
-        </div>
-
-        {/* Account Cards Container: Separate cards for Groom/Bride, Father, and Mother */}
-        <div className="space-y-3 pt-1 text-left">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
-              className="space-y-3"
-            >
-              {currentAccounts.map((item, index) => {
-                const itemKey = `${activeTab}-${item.role}-${index}`;
-                return (
-                  <div
-                    key={itemKey}
-                    className="p-4 border border-white/15 bg-white/[0.04] backdrop-blur-xs flex justify-between items-center"
-                  >
-                    <div className="space-y-1">
-                      {/* 직책(풀 이름) */}
-                      <span className="text-xs font-serif tracking-wider text-[#E8D4C8] block font-medium">
-                        {item.role}({item.name})
-                      </span>
-                      <p className="font-serif text-xs text-white tracking-wide font-medium">
-                        {item.bank} <span className="font-sans font-light text-white/95">{item.accountNumber}</span>
-                      </p>
-                      <span className="text-[10px] font-serif text-white/50 block">
-                        예금주: {item.accountOwner}
-                      </span>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => copyToClipboard(item.accountNumber, itemKey)}
-                      className="px-3 py-2 text-[10px] tracking-widest font-serif border border-white/20 bg-white/5 text-white/80 hover:bg-white/15 hover:border-white/35 hover:text-white transition-all rounded-none flex items-center gap-1.5 font-light"
-                    >
-                      {copiedKey === itemKey ? (
-                        <>
-                          <Check className="w-3 h-3 text-white" />
-                          <span>복사완료</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3 h-3 text-white/60" />
-                          <span>계좌복사</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                );
-              })}
-            </motion.div>
-          </AnimatePresence>
+        {/* Side-by-Side 2-Column Layout: 신랑측 (Left) & 신부측 (Right) */}
+        <div className="grid grid-cols-2 gap-2 sm:gap-3 pt-1">
+          {renderColumn('groom', '신랑측 계좌번호', data.groom.accounts)}
+          {renderColumn('bride', '신부측 계좌번호', data.bride.accounts)}
         </div>
       </motion.div>
     </section>
