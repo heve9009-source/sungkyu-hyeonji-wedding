@@ -22,7 +22,7 @@ export const WeddingInfoSection: React.FC<WeddingInfoProps> = ({ data }) => {
             2027. 05. 08 · SAT · 1:30PM
           </p>
           <p className="font-serif text-sm sm:text-base tracking-wider text-white/90 font-light">
-            {data.weddingDay.venueName} {data.weddingDay.hallName}
+            대전 {data.weddingDay.venueName} {data.weddingDay.hallName}
           </p>
         </div>
 

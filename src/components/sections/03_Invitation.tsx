@@ -37,20 +37,16 @@ export const InvitationSection: React.FC = () => {
         </div>
 
         {/* Warm Invitation Letter */}
-        <div className="font-serif text-sm sm:text-[15px] text-white/90 leading-loose tracking-wide font-light space-y-4">
-          <p>
-            서로의 하루에 조용히 스며들어<br />
-            이제는 평생을 함께 걸어가고 싶은<br />
-            소중한 사람이 되었습니다.
+        <div className="font-serif text-sm sm:text-[15px] text-white/90 leading-loose tracking-wide font-light space-y-5">
+          <p className="text-base sm:text-[17px] text-white font-normal tracking-wider">
+            ‘좋아한다는 말로는 부족해서’
           </p>
           <p>
-            저희 두 사람이 사랑과 믿음으로 하나 되어<br />
-            새로운 삶의 첫걸음을 내딛습니다.
+            기쁜날에는 함께 웃고, 힘든 날에는 함께 슬퍼하며<br />
+            서로를 위해, 서로를 아끼며 살아가려 합니다.
           </p>
           <p>
-            싱그러운 5월의 햇살 아래<br />
-            귀한 걸음으로 자리를 빛내주시어<br />
-            따뜻한 축복을 보내주시면 감사하겠습니다.
+            저희의 첫걸음에 함께해 주세요.
           </p>
         </div>
 

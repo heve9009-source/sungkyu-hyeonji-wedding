@@ -102,8 +102,8 @@ export const weddingData: WeddingData = {
     nameKo: "성규",
     fullNameKo: "박성규",
     nameEn: "SUNGKYU",
-    father: "ㅇㅇㅇ",
-    mother: "ㅇㅇㅇ",
+    father: "박노상",
+    mother: "김순자",
     phone: "010-1234-5678",
     accountBank: "신한은행",
     accountNumber: "110-123-456789",
@@ -118,17 +118,17 @@ export const weddingData: WeddingData = {
       },
       {
         role: "아버지",
-        name: "ㅇㅇㅇ",
+        name: "박노상",
         bank: "신한은행",
         accountNumber: "110-987-654321",
-        accountOwner: "ㅇㅇㅇ"
+        accountOwner: "박노상"
       },
       {
         role: "어머니",
-        name: "ㅇㅇㅇ",
+        name: "김순자",
         bank: "국민은행",
         accountNumber: "123-456-789012",
-        accountOwner: "ㅇㅇㅇ"
+        accountOwner: "김순자"
       }
     ]
   },
