@@ -26,7 +26,7 @@ const MENU_SECTIONS = [
   { id: 'wedding-info', label: '예식 정보', enLabel: 'INFO' },
   { id: 'invitation', label: '초대합니다', enLabel: 'INVITATION' },
   { id: 'calendar', label: '달력', enLabel: 'CALENDAR' },
-  { id: 'timeline', label: '타임라인', enLabel: 'TIMELINE' },
+  { id: 'timeline', label: '우리의 메모리', enLabel: 'MEMORIES' },
   { id: 'gallery', label: '갤러리', enLabel: 'GALLERY' },
   { id: 'video', label: '영상', enLabel: 'VIDEO' },
   { id: 'location', label: '오시는 길', enLabel: 'LOCATION' },

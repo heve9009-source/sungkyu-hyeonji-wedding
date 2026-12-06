@@ -13,6 +13,7 @@ interface SliderProps {
   intervalMs: number;
   transitionDurationMs?: number;
   fit?: 'cover' | 'contain';
+  direction?: 'horizontal' | 'vertical';
   alt: string;
   className?: string;
   overlay?: React.ReactNode;
@@ -23,10 +24,13 @@ const SeamlessPhotoSlider: React.FC<SliderProps> = ({
   intervalMs,
   transitionDurationMs = 450,
   fit = 'contain',
+  direction = 'horizontal',
   alt,
   className = '',
   overlay,
 }) => {
+  const isVertical = direction === 'vertical';
+
   // If no photos or 1 photo, render simple view
   if (!photos || photos.length === 0) {
     return <div className={`relative w-full h-full bg-stone-900 ${className}`}>{overlay}</div>;
@@ -84,20 +88,21 @@ const SeamlessPhotoSlider: React.FC<SliderProps> = ({
     return () => clearInterval(timer);
   }, [nextSlide, intervalMs]);
 
-  // Touch Swipe Support
-  const touchStartX = useRef<number | null>(null);
+  // Touch Swipe Support (horizontal: left/right, vertical: up/down)
+  const touchStart = useRef<number | null>(null);
   const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
+    touchStart.current = isVertical ? e.touches[0].clientY : e.touches[0].clientX;
   };
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (touchStart.current === null) return;
+    const end = isVertical ? e.changedTouches[0].clientY : e.changedTouches[0].clientX;
+    const diff = touchStart.current - end;
     if (diff > 30) {
       nextSlide();
     } else if (diff < -30) {
       prevSlide();
     }
-    touchStartX.current = null;
+    touchStart.current = null;
   };
 
   return (
@@ -108,12 +113,14 @@ const SeamlessPhotoSlider: React.FC<SliderProps> = ({
       className={`relative w-full h-full overflow-hidden cursor-pointer select-none ${className}`}
       title="터치 시 다음 사진으로 슬라이드"
     >
-      {/* Sliding Track: 사진들이 가로로 밀착되어 끊김없이 스무스하게 슬라이드 */}
+      {/* Sliding Track: 사진들이 밀착되어 끊김없이 스무스하게 슬라이드 (가로 또는 위로) */}
       <div
         onTransitionEnd={handleTransitionEnd}
-        className="flex w-full h-full"
+        className={`flex w-full h-full ${isVertical ? 'flex-col' : ''}`}
         style={{
-          transform: `translateX(-${currentIndex * 100}%)`,
+          transform: isVertical
+            ? `translateY(-${currentIndex * 100}%)`
+            : `translateX(-${currentIndex * 100}%)`,
           transition: isTransitioning
             ? `transform ${transitionDurationMs}ms cubic-bezier(0.22, 1, 0.36, 1)`
             : 'none',
@@ -208,7 +215,7 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
             SUNGKYU &amp; HYEONJI · MEMORIES
           </span>
           <h2 className="font-serif text-2xl sm:text-3xl tracking-widest text-white uppercase font-light">
-            우리의 타임라인
+            우리의 메모리
           </h2>
           <p className="font-serif text-xs text-white/70 font-light">
             디지털 카메라와 필름에 담아낸 둘만의 소중한 시간들
@@ -302,14 +309,14 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
             </div>
 
             {/* ============================================================== */}
-            {/* 3. FILM FRAME 2 (BOTTOM LEFT/CENTER: x: 138..438, y: 723..937) */}
+            {/* 3. FILM FRAME 2 (MIDDLE LEFT: KODAK PORTRA 400 VERTICAL STRIP) */}
             {/* ============================================================== */}
             <div
               style={{
-                left: '49.2%',
-                top: '57.5%',
-                width: '28.6%',
-                height: '39.6%',
+                left: '12.5%',
+                top: '30.8%',
+                width: '25.7%',
+                height: '38.0%',
               }}
               className="absolute overflow-hidden bg-stone-900 z-0"
             >
@@ -339,16 +346,6 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
               className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none z-20"
               draggable={false}
             />
-          </div>
-
-          {/* Touch / Interaction Hint */}
-          <div className="pt-6 space-y-1 text-center">
-            <p className="font-serif text-[11px] text-white/60 tracking-wider">
-              ✦ 디카와 필름 속 사진이 끊김없이 부드럽게 흘러갑니다 ✦
-            </p>
-            <p className="font-serif text-[9px] text-white/40 tracking-wider">
-              (터치하거나 좌우로 넘기시면 바로 다음 사진으로 슬라이드됩니다)
-            </p>
           </div>
         </div>
       </div>
