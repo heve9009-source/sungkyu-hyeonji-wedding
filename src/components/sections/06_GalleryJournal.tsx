@@ -92,9 +92,6 @@ export const GalleryJournalSection: React.FC<GalleryJournalProps> = ({ data, onS
           <h2 className="font-serif text-2xl sm:text-3xl tracking-widest text-white uppercase font-light">
             GALLERY
           </h2>
-          <p className="font-serif text-xs text-white/70 font-light">
-            소중한 순간들을 담은 우리들의 스냅 갤러리
-          </p>
         </div>
 
         {/* Clover Divider */}

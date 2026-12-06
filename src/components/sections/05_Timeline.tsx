@@ -217,9 +217,6 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
           <h2 className="font-serif text-2xl sm:text-3xl tracking-widest text-white uppercase font-light">
             우리의 메모리
           </h2>
-          <p className="font-serif text-xs text-white/70 font-light">
-            디지털 카메라와 필름에 담아낸 둘만의 소중한 시간들
-          </p>
         </div>
 
         {/* Clover Divider */}
@@ -314,7 +311,7 @@ export const TimelineSection: React.FC<TimelineProps> = ({ data }) => {
             <div
               style={{
                 left: '12.5%',
-                top: '30.8%',
+                top: '36.8%',
                 width: '25.7%',
                 height: '38.0%',
               }}
