@@ -21,15 +21,9 @@ export const WeddingVideoSection: React.FC<VideoProps> = ({ data, videoUrl }) =>
         className="max-w-sm mx-auto space-y-8"
       >
         <div className="space-y-2">
-          <span className="block font-serif text-[10px] tracking-editorial uppercase text-white/70 font-medium">
-            WEDDING FILM
-          </span>
           <h2 className="font-serif text-2xl sm:text-3xl tracking-widest text-white uppercase font-light">
-            우리의 영상
+            WEDDING FILM
           </h2>
-          <p className="font-serif text-xs text-white/70 font-light">
-            따뜻한 빛과 설렘이 머무는 순간
-          </p>
         </div>
 
         {/* Clover Divider */}
