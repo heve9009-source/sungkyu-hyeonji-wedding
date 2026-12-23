@@ -153,15 +153,15 @@ export const weddingData: WeddingData = {
       {
         role: "혼주",
         name: "김동국",
-        bank: "국민은행",
-        accountNumber: "4321-02-1234567",
+        bank: "농협은행",
+        accountNumber: "825115-51-034974",
         accountOwner: "김동국"
       },
       {
         role: "혼주",
         name: "이경숙",
         bank: "농협은행",
-        accountNumber: "302-1234-5678-91",
+        accountNumber: "351-0155-0574-93",
         accountOwner: "이경숙"
       }
     ]
