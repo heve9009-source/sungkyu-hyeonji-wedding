@@ -10,21 +10,80 @@ export interface GuestbookEntry {
 }
 
 const DRAWING_PREFIX = '[DRAWING]:';
+const STORAGE_KEY = 'wedding_guestbook_list_v3';
+
+// Hand-drawn style SVG data URLs matching the dark guestbook canvas (#FFFFFF / #E8D4C8 pen)
+const HANDWRITTEN_HEART_SVG =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 110" fill="none">
+      <path d="M52 62 C44 48, 28 50, 30 64 C32 76, 48 84, 52 90 C56 84, 72 76, 74 64 C76 50, 60 48, 52 62 Z" stroke="#E8D4C8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="92" y="64" fill="#FFFFFF" font-family="'RIDIBatang', 'Noto Serif KR', serif" font-size="22" letter-spacing="2" transform="rotate(-1.5 180 60)">결혼 축하해요!</text>
+      <path d="M90 78 Q175 84 268 74" stroke="#E8D4C8" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+      <path d="M282 40 L285 48 L293 51 L285 54 L282 62 L279 54 L271 51 L279 48 Z" fill="#E8D4C8" opacity="0.85"/>
+    </svg>`
+  );
+
+const HANDWRITTEN_HAPPY_SVG =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 110" fill="none">
+      <text x="36" y="56" fill="#F6F4EC" font-family="'RIDIBatang', 'Noto Serif KR', serif" font-size="21" letter-spacing="2" transform="rotate(1.2 150 55)">평생 행복하게 살아</text>
+      <path d="M248 48 C243 39, 232 41, 233 50 C234 58, 245 64, 248 68 C251 64, 262 58, 263 50 C264 41, 253 39, 248 48 Z" stroke="#D8B8B0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M40 74 C98 79, 178 72, 230 76" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+      <circle cx="276" cy="42" r="2.2" fill="#E8D4C8"/>
+      <circle cx="284" cy="54" r="1.6" fill="#E8D4C8" opacity="0.75"/>
+    </svg>`
+  );
 
 const DEFAULT_ENTRIES: GuestbookEntry[] = [
   {
-    id: '1',
-    name: '김민석',
-    message: '성규야, 현지 씨와 결혼 진심으로 축하한다! 라도무스 루미니스홀에서 가장 빛날 두 사람의 앞날을 온 마음으로 축복해.',
-    createdAt: '2027-04-20T09:00:00Z'
+    id: 'seed-1',
+    name: '김지훈',
+    message: '성규야 현지 씨랑 결혼 진심으로 축하해! 두 사람 너무 잘 어울린다 :)',
+    drawingUrl: HANDWRITTEN_HEART_SVG,
+    createdAt: '2026-12-28T11:20:00Z'
   },
   {
-    id: '2',
+    id: 'seed-2',
+    name: '박서연',
+    message: '현지야 결혼 너무너무 축하해! 5월의 신부 누구보다 예쁠 거야. 늘 웃음 가득한 행복한 가정 이루길 바랄게 💐',
+    createdAt: '2026-12-27T14:05:00Z'
+  },
+  {
+    id: 'seed-3',
+    name: '정유진',
+    message: '오래오래 지금처럼 예쁘게 사랑하세요!',
+    drawingUrl: HANDWRITTEN_HAPPY_SVG,
+    createdAt: '2026-12-26T09:40:00Z'
+  },
+  {
+    id: 'seed-4',
+    name: '최현우',
+    message: '두 분의 새로운 시작을 진심으로 축하드립니다. 서로 아끼고 배려하며 평생 행복하시길 응원할게요!',
+    createdAt: '2026-12-25T16:30:00Z'
+  },
+  {
+    id: 'seed-5',
+    name: '김민석',
+    message: '성규야, 현지 씨와 결혼 진심으로 축하한다! 라도무스 루미니스홀에서 가장 빛날 두 사람의 앞날을 온 마음으로 축복해.',
+    createdAt: '2026-12-24T09:00:00Z'
+  },
+  {
+    id: 'seed-6',
     name: '이지연',
     message: '세상에서 제일 사랑스러운 현지야! 영원히 서로의 가장 든든한 편이 되어주길 바랄게. 결혼 진심으로 축하해 🎉',
-    createdAt: '2027-04-22T10:15:00Z'
+    createdAt: '2026-12-23T10:15:00Z'
   }
 ];
+
+function mergeWithDefaults(existing: GuestbookEntry[]): GuestbookEntry[] {
+  const existingKeys = new Set(existing.map((e) => `${e.name}::${e.message}`));
+  const missingDefaults = DEFAULT_ENTRIES.filter(
+    (d) => !existingKeys.has(`${d.name}::${d.message}`)
+  );
+  return [...existing, ...missingDefaults];
+}
 
 function parseEntry(rawId: string | number, name: string, rawMessage: string, rawCreatedAt?: string): GuestbookEntry {
   let message = rawMessage || '';
@@ -56,9 +115,10 @@ export const guestbookService = {
           .order('created_at', { ascending: false });
 
         if (!error && data && data.length > 0) {
-          return data.map((item) =>
+          const remoteEntries = data.map((item) =>
             parseEntry(item.id, item.name, item.message, item.created_at || item.createdAt)
           );
+          return mergeWithDefaults(remoteEntries);
         }
       } catch (err) {
         console.warn('Supabase guestbook fetch error, falling back to local:', err);
@@ -67,12 +127,14 @@ export const guestbookService = {
 
     // 2. Fallback to localStorage
     try {
-      const stored = localStorage.getItem('wedding_guestbook_list_v2');
+      const stored = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('wedding_guestbook_list_v2');
       if (!stored) {
-        localStorage.setItem('wedding_guestbook_list_v2', JSON.stringify(DEFAULT_ENTRIES));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_ENTRIES));
         return DEFAULT_ENTRIES;
       }
-      return JSON.parse(stored);
+      const merged = mergeWithDefaults(JSON.parse(stored));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      return merged;
     } catch (err) {
       console.error('Guestbook fetch error:', err);
       return DEFAULT_ENTRIES;
@@ -133,10 +195,10 @@ export const guestbookService = {
 
   backupLocally(entry: GuestbookEntry) {
     try {
-      const stored = localStorage.getItem('wedding_guestbook_list_v2');
+      const stored = localStorage.getItem(STORAGE_KEY);
       const entries: GuestbookEntry[] = stored ? JSON.parse(stored) : DEFAULT_ENTRIES;
       const updated = [entry, ...entries.filter((e) => e.id !== entry.id)];
-      localStorage.setItem('wedding_guestbook_list_v2', JSON.stringify(updated));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
     } catch (e) {
       console.error('LocalStorage guestbook backup error', e);
     }
