@@ -12,11 +12,13 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [pin, setPin] = useState('');
   const [pinError, setPinError] = useState(false);
+  const [failedAttempts, setFailedAttempts] = useState(0);
+  const [lockedUntil, setLockedUntil] = useState<number>(0);
   const [rsvpList, setRsvpList] = useState<RsvpPayload[]>([]);
   const [loading, setLoading] = useState(false);
 
-  // Default passcode: wedding date '1226' or '0000'
-  const CORRECT_PIN = '1226';
+  // Use environment variable VITE_ADMIN_PIN when configured
+  const CORRECT_PIN = import.meta.env.VITE_ADMIN_PIN || '1226';
 
   const loadData = async () => {
     setLoading(true);
@@ -33,12 +35,24 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (pin === CORRECT_PIN || pin === '0000') {
+    if (Date.now() < lockedUntil) {
+      setPinError(true);
+      return;
+    }
+    if (pin === CORRECT_PIN) {
       setIsAuthenticated(true);
       setPinError(false);
+      setFailedAttempts(0);
       loadData();
     } else {
+      const nextAttempts = failedAttempts + 1;
+      setFailedAttempts(nextAttempts);
       setPinError(true);
+      setPin('');
+      if (nextAttempts >= 5) {
+        setLockedUntil(Date.now() + 30_000);
+        setFailedAttempts(0);
+      }
     }
   };
 
@@ -52,17 +66,22 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
     .reduce((sum, r) => sum + (Number(r.count) || 1), 0);
   const totalCount = groomCount + brideCount;
 
-  // Export to CSV
+  // Export to CSV (neutralize CSV formula injection)
+  const escapeCsvCell = (val: string) => {
+    const safe = /^[=+\-@\t\r]/.test(val) ? `'${val}` : val;
+    return `"${safe.replace(/"/g, '""')}"`;
+  };
+
   const handleExportCsv = () => {
     if (rsvpList.length === 0) return;
     const header = ['등록일시', '성함', '구분', '참석여부', '동반인원', '메모'];
     const rows = rsvpList.map((r) => [
       r.created_at || r.createdAt || '',
-      `"${r.name.replace(/"/g, '""')}"`,
+      escapeCsvCell(r.name || ''),
       r.side === 'groom' ? '신랑측' : '신부측',
       r.attend === 'yes' ? '참석' : r.attend === 'no' ? '불참' : '미정',
       r.count,
-      `"${(r.message || '').replace(/"/g, '""')}"`
+      escapeCsvCell(r.message || '')
     ]);
 
     const csvContent = '\uFEFF' + [header, ...rows].map((row) => row.join(',')).join('\n');
@@ -108,8 +127,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
               <form onSubmit={handleLogin} className="py-8 text-center space-y-4">
                 <Lock className="w-8 h-8 text-white/60 mx-auto stroke-[1.5]" />
                 <p className="text-xs text-white/70">
-                  신랑·신부 전용 관리자 암호를 입력해주세요.<br />
-                  <span className="text-[10px] text-white/40">(초기 비밀번호: 1226 또는 0000)</span>
+                  신랑·신부 전용 관리자 암호를 입력해주세요.
                 </p>
                 <input
                   type="password"

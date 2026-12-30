@@ -1,0 +1,6 @@
+# Block search engines and scrapers from indexing personal wedding info & bank accounts
+User-agent: kakaotalk-scrap
+Allow: /
+
+User-agent: *
+Disallow: /

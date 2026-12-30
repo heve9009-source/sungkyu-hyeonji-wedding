@@ -11,6 +11,21 @@ export interface GuestbookEntry {
 
 const DRAWING_PREFIX = '[DRAWING]:';
 const STORAGE_KEY = 'wedding_guestbook_list_v3';
+const MAX_NAME_LEN = 20;
+const MAX_MESSAGE_LEN = 300;
+const MAX_DRAWING_BYTES = 250_000;
+const SUBMIT_COOLDOWN_MS = 10_000;
+let lastSubmitTimestamp = 0;
+
+function sanitizeDrawingUrl(url?: string): string | undefined {
+  if (!url) return undefined;
+  const trimmed = url.trim();
+  // Only allow safe PNG canvas data URLs (blocks external tracking URLs, javascript:, untrusted SVGs)
+  if (trimmed.startsWith('data:image/png;base64,') && trimmed.length <= MAX_DRAWING_BYTES) {
+    return trimmed;
+  }
+  return undefined;
+}
 
 // Hand-drawn style SVG data URLs matching the dark guestbook canvas (#FFFFFF / #E8D4C8 pen)
 const HANDWRITTEN_HEART_SVG =
@@ -104,13 +119,13 @@ function parseEntry(rawId: string | number, name: string, rawMessage: string, ra
   if (message.includes(DRAWING_PREFIX)) {
     const parts = message.split(DRAWING_PREFIX);
     message = parts[0]?.trim() || '';
-    drawingUrl = parts[1]?.trim() || undefined;
+    drawingUrl = sanitizeDrawingUrl(parts[1]);
   }
 
   return {
     id: String(rawId),
-    name: name || '하객',
-    message,
+    name: (name || '하객').slice(0, MAX_NAME_LEN),
+    message: message.slice(0, MAX_MESSAGE_LEN),
     drawingUrl,
     createdAt: rawCreatedAt || new Date().toISOString()
   };
@@ -154,11 +169,22 @@ export const guestbookService = {
   },
 
   async addEntry(name: string, message: string, drawingUrl?: string): Promise<GuestbookEntry | null> {
-    const timestamp = new Date().toISOString();
-    const cleanName = name.trim();
-    const cleanMsg = message.trim();
-    const compositeMessage = drawingUrl
-      ? (cleanMsg ? `${cleanMsg}\n${DRAWING_PREFIX}${drawingUrl}` : `${DRAWING_PREFIX}${drawingUrl}`)
+    const now = Date.now();
+    if (now - lastSubmitTimestamp < SUBMIT_COOLDOWN_MS) {
+      throw new Error('잠시 후 다시 작성해 주세요.');
+    }
+
+    const timestamp = new Date(now).toISOString();
+    const cleanName = name.trim().slice(0, MAX_NAME_LEN);
+    const cleanMsg = message.trim().slice(0, MAX_MESSAGE_LEN);
+    const safeDrawing = sanitizeDrawingUrl(drawingUrl);
+    if (!cleanName || (!cleanMsg && !safeDrawing)) {
+      return null;
+    }
+
+    lastSubmitTimestamp = now;
+    const compositeMessage = safeDrawing
+      ? (cleanMsg ? `${cleanMsg}\n${DRAWING_PREFIX}${safeDrawing}` : `${DRAWING_PREFIX}${safeDrawing}`)
       : cleanMsg;
 
     // 1. Try Supabase cloud database
@@ -194,7 +220,7 @@ export const guestbookService = {
         id: Date.now().toString(),
         name: cleanName,
         message: cleanMsg,
-        drawingUrl,
+        drawingUrl: safeDrawing,
         createdAt: timestamp
       };
       this.backupLocally(newEntry);
