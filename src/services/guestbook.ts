@@ -77,12 +77,31 @@ const DEFAULT_ENTRIES: GuestbookEntry[] = [
   }
 ];
 
+export function sortEntriesNewestFirst(entries: GuestbookEntry[]): GuestbookEntry[] {
+  return [...entries].sort((a, b) => {
+    const timeA = new Date(a.createdAt || a.created_at || 0).getTime() || 0;
+    const timeB = new Date(b.createdAt || b.created_at || 0).getTime() || 0;
+    return timeB - timeA;
+  });
+}
+
 function mergeWithDefaults(existing: GuestbookEntry[]): GuestbookEntry[] {
-  const existingKeys = new Set(existing.map((e) => `${e.name}::${e.message}`));
+  // Normalize legacy future-dated default entries (2027-04-20 / 2027-04-22) so newly written posts always appear on top
+  const normalized = existing.map((e) => {
+    if (e.createdAt === '2027-04-20T09:00:00Z') {
+      return { ...e, createdAt: '2026-12-24T09:00:00Z' };
+    }
+    if (e.createdAt === '2027-04-22T10:15:00Z') {
+      return { ...e, createdAt: '2026-12-23T10:15:00Z' };
+    }
+    return e;
+  });
+
+  const existingKeys = new Set(normalized.map((e) => `${e.name}::${e.message}`));
   const missingDefaults = DEFAULT_ENTRIES.filter(
     (d) => !existingKeys.has(`${d.name}::${d.message}`)
   );
-  return [...existing, ...missingDefaults];
+  return sortEntriesNewestFirst([...normalized, ...missingDefaults]);
 }
 
 function parseEntry(rawId: string | number, name: string, rawMessage: string, rawCreatedAt?: string): GuestbookEntry {
@@ -197,7 +216,7 @@ export const guestbookService = {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       const entries: GuestbookEntry[] = stored ? JSON.parse(stored) : DEFAULT_ENTRIES;
-      const updated = [entry, ...entries.filter((e) => e.id !== entry.id)];
+      const updated = sortEntriesNewestFirst([entry, ...entries.filter((e) => e.id !== entry.id)]);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
     } catch (e) {
       console.error('LocalStorage guestbook backup error', e);

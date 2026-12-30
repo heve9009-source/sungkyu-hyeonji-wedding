@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Edit3, Type, RotateCcw, Trash2, X, Send, Check } from 'lucide-react';
-import { guestbookService, GuestbookEntry } from '../../services/guestbook';
+import { guestbookService, GuestbookEntry, sortEntriesNewestFirst } from '../../services/guestbook';
 import { Sticker } from '../Sticker';
 
 export const HandwrittenGuestbookSection: React.FC = () => {
@@ -16,15 +16,18 @@ export const HandwrittenGuestbookSection: React.FC = () => {
 
   // Canvas drawing state
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const listRef = useRef<HTMLDivElement | null>(null);
   const [isDrawing, setIsDrawing] = useState(false);
   const [hasDrawn, setHasDrawn] = useState(false);
 
-  // Load entries & subscribe
+  // Load entries & subscribe (always keep newest entries at the top)
   useEffect(() => {
-    guestbookService.getEntries().then(setEntries);
+    guestbookService.getEntries().then((list) => setEntries(sortEntriesNewestFirst(list)));
 
     const unsubscribe = guestbookService.subscribe((newEntry) => {
-      setEntries((prev) => [newEntry, ...prev.filter((e) => e.id !== newEntry.id)]);
+      setEntries((prev) =>
+        sortEntriesNewestFirst([newEntry, ...prev.filter((e) => e.id !== newEntry.id)])
+      );
     });
 
     return () => {
@@ -147,7 +150,10 @@ export const HandwrittenGuestbookSection: React.FC = () => {
     try {
       const newEntry = await guestbookService.addEntry(name, textMessage, drawingUrl);
       if (newEntry) {
-        setEntries((prev) => [newEntry, ...prev.filter((item) => item.id !== newEntry.id)]);
+        setEntries((prev) =>
+          sortEntriesNewestFirst([newEntry, ...prev.filter((item) => item.id !== newEntry.id)])
+        );
+        listRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
         setSubmitSuccess(true);
         setTimeout(() => {
           setIsModalOpen(false);
@@ -226,7 +232,7 @@ export const HandwrittenGuestbookSection: React.FC = () => {
             </span>
           </div>
 
-          <div className="space-y-3.5 max-h-[460px] overflow-y-auto pr-1">
+          <div ref={listRef} className="space-y-3.5 max-h-[460px] overflow-y-auto pr-1">
             {entries.length === 0 ? (
               <div className="p-8 text-center border border-white/10 bg-white/[0.02] text-white/60 text-xs font-serif">
                 첫 번째 축하 손글씨를 남겨보세요 ✨
