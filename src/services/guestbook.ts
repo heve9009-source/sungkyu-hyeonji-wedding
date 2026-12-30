@@ -64,12 +64,6 @@ const DEFAULT_ENTRIES: GuestbookEntry[] = [
     createdAt: '2026-12-25T16:30:00Z'
   },
   {
-    id: 'seed-5',
-    name: '김민석',
-    message: '성규야, 현지 씨와 결혼 진심으로 축하한다! 라도무스 루미니스홀에서 가장 빛날 두 사람의 앞날을 온 마음으로 축복해.',
-    createdAt: '2026-12-24T09:00:00Z'
-  },
-  {
     id: 'seed-6',
     name: '이지연',
     message: '세상에서 제일 사랑스러운 현지야! 영원히 서로의 가장 든든한 편이 되어주길 바랄게. 결혼 진심으로 축하해 🎉',
@@ -86,16 +80,15 @@ export function sortEntriesNewestFirst(entries: GuestbookEntry[]): GuestbookEntr
 }
 
 function mergeWithDefaults(existing: GuestbookEntry[]): GuestbookEntry[] {
-  // Normalize legacy future-dated default entries (2027-04-20 / 2027-04-22) so newly written posts always appear on top
-  const normalized = existing.map((e) => {
-    if (e.createdAt === '2027-04-20T09:00:00Z') {
-      return { ...e, createdAt: '2026-12-24T09:00:00Z' };
-    }
-    if (e.createdAt === '2027-04-22T10:15:00Z') {
-      return { ...e, createdAt: '2026-12-23T10:15:00Z' };
-    }
-    return e;
-  });
+  // Remove deleted seed entry (김민석) and normalize legacy future-dated entries
+  const normalized = existing
+    .filter((e) => !(e.name === '김민석' && (e.id === '1' || e.id === 'seed-5' || e.message.includes('라도무스 루미니스홀에서 가장 빛날'))))
+    .map((e) => {
+      if (e.createdAt === '2027-04-22T10:15:00Z') {
+        return { ...e, createdAt: '2026-12-23T10:15:00Z' };
+      }
+      return e;
+    });
 
   const existingKeys = new Set(normalized.map((e) => `${e.name}::${e.message}`));
   const missingDefaults = DEFAULT_ENTRIES.filter(
