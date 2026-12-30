@@ -71,7 +71,7 @@ export const InformationSection: React.FC<InformationProps> = ({ data }) => {
               </h3>
             </div>
             <p className="font-serif text-xs text-white/90 leading-relaxed font-light">
-              예식 이후 <span className="font-medium text-white underline decoration-white/40 underline-offset-4">7층 개별 연회장</span>에서 식사 제공됩니다. 귀한 걸음 해주신만큼 정갈하고 맛있는 음식과 함께 즐거운 시간 되시길 바랍니다.
+              예식 이후 <span className="font-medium text-white underline decoration-white/40 underline-offset-4">7층 개별 연회장</span>에서 식사 제공됩니다. 귀한 걸음 해주신만큼 맛있는 음식과 함께 즐거운 시간 되시길 바랍니다.
             </p>
 
             {/* ATM & 답례품 안내 (두포인트 작게: 10px) */}
